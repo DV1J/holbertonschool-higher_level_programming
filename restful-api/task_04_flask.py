@@ -1,0 +1,47 @@
+#!/usr/bin/python3
+from flask import Flask
+from flask import jsonify
+from flask import request
+
+app = Flask(__name__)
+users = {}
+
+
+@app.route("/")
+def home():
+    return "Welcome to the FlaskAPI!"
+
+
+@app.route("/data")
+def user_data():
+    return jsonify(list(users.keys()))
+
+
+@app.route("/status")
+def status():
+    return "OK"
+
+
+@app.route("/users/<username>")
+def get_user(username):
+    user = users.get(username)
+    if user is None:
+        return jsonify({"error": "User not found"}), 404
+    return jsonify(user)
+
+
+@app.route("/add_user", methods=["POST"])
+def add_user():
+    data = request.get_json(silent=True)
+    if not (isinstance(data, dict)):
+        return jsonify({"error": "Invalid JSON"}), 400
+    username = data.get("username")
+    if username in users:
+        return jsonify({"error": "Username already exists"}), 409
+    if not username:
+        return jsonify({"error": "Username is required"}), 400
+    users[username] = data
+    return jsonify({"message": "User added"}), 409
+
+
+if __name__ == "__main__": app.run()
