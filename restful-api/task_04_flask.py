@@ -9,7 +9,7 @@ users = {}
 
 @app.route("/")
 def home():
-    return "Welcome to the FlaskAPI!"
+    return "Welcome to the Flask API!"
 
 
 @app.route("/data")
@@ -41,7 +41,7 @@ def add_user():
     if not username:
         return jsonify({"error": "Username is required"}), 400
     users[username] = data
-    return jsonify({"message": "User added"}), 409
+    return jsonify({"message": "User added", "user": [data]}), 201
 
 
 if __name__ == "__main__": app.run()
